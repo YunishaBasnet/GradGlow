@@ -108,6 +108,96 @@ Risk Factors + Recommended Actions
               +-----------+
 ```
 
+## Machine Learning Model Evaluation
+
+GradGlow compares three supervised machine learning algorithms:
+
+- Logistic Regression with feature scaling
+- Random Forest
+- Gradient Boosting
+
+Checkpoint-specific models are evaluated at Week 4,
+Week 8, and Week 12 to assess predictive performance
+as academic and engagement information becomes available.
+
+### Validation Dataset
+
+| Dataset Component | Records |
+| --- | ---: |
+| Training records | 26,074 |
+| Validation records | 6,519 |
+| Total records | 32,593 |
+
+### Global Model Performance
+
+The following results are obtained from the saved
+global fallback model evaluation artifacts.
+
+| Metric | Week 4 | Week 8 | Week 12 |
+| --- | ---: | ---: | ---: |
+| Selected Model | Random Forest | Gradient Boosting | Gradient Boosting |
+| Accuracy | 74.01% | 80.12% | 82.42% |
+| Precision | 78.03% | 84.72% | 87.49% |
+| Recall | 70.69% | 76.06% | 77.83% |
+| F1-Score | 74.18% | 80.16% | 82.38% |
+| ROC-AUC | 81.30% | 87.94% | 90.55% |
+
+### Week 12 Model Comparison
+
+| Algorithm | Accuracy | F1-Score | ROC-AUC |
+| --- | ---: | ---: | ---: |
+| Logistic Regression | 79.49% | 79.11% | 88.44% |
+| Random Forest | 82.22% | 82.27% | 90.08% |
+| Gradient Boosting | 82.42% | 82.38% | 90.55% |
+
+### Key Findings
+
+- Recorded validation accuracy increased by 8.41
+  percentage points between Week 4 and Week 12.
+- Gradient Boosting achieved the highest Week 12
+  ROC-AUC among the evaluated algorithms.
+- Week 4 results demonstrate the potential for
+  identifying academic risk early in a course.
+- Later checkpoints achieved stronger recorded
+  predictive performance.
+
+### Model Strategy
+
+The inference system prioritizes module- and
+presentation-specific models, with global models
+available as a fallback.
+
+Predicted probabilities are mapped into Low,
+Medium, and High risk categories using configurable
+thresholds.
+
+Rule-based risk indicators and recommended actions
+provide additional decision-support information.
+
+### Evaluation Artifacts
+
+- [Week 4 Metrics](models/global/fallback/metrics_week4.json)
+- [Week 8 Metrics](models/global/fallback/metrics_week8.json)
+- [Week 12 Metrics](models/global/fallback/metrics_week12.json)
+
+### Evaluation Limitations
+
+These results represent recorded validation performance,
+not independently verified test-set performance.
+
+Further work is required to document the training
+procedure, validate the data splitting strategy,
+evaluate model calibration and fairness, and assess
+generalization to new academic cohorts.
+
+The global Week 4 evaluation artifact is available,
+but its serialized model file is currently missing.
+
+Risk predictions are intended to support human
+academic decision-making rather than replace it.
+
+---
+
 ---
 
 ## Application Screenshots
